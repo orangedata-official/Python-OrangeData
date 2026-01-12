@@ -114,6 +114,12 @@ class OrangeDataClient(object):
             4 – ставка НДС расч. 10/110
             5 – ставка НДС 0%
             6 – НДС не облагается
+            7 - ставка НДС 5%
+            8 - ставка НДС 7%
+            9 - ставка НДС расч. 5/105
+            10 - ставка НДС расч. 7/107
+            11 - ставка НДС 22%
+            12 - ставка НДС расч. 22/122
         :param text: Наименование предмета расчета, 1030 (Строка до 128 символов)
         :param payment_method_type: Признак способа расчета, 1214 (Число от 1 до 7.
         По умолчанию будет отправлено значение 4):
@@ -195,7 +201,7 @@ class OrangeDataClient(object):
         :return:
         """
         if isinstance(quantity, (float, int)) and isinstance(price, Decimal) and tax in (
-                1, 2, 3, 4, 5, 6) and length_is_valid(text, max_=128):
+                1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12) and length_is_valid(text, max_=128):
             position = dict()
             position['quantity'] = quantity
             position['price'] = float(price)
